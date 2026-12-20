@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Laboratório de acesso</title>
+<main><h1>Acesso à conta fictícia</h1><form>
+<label for="email">E-mail</label><input id="email" type="email" required>
+<label for="senha">Senha</label><input id="senha" type="password" required>
+<button type="submit">Entrar</button></form><p role="status" aria-live="polite"></p></main>
+<script>
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const valido = document.querySelector('#email').value === 'qa@example.test' && document.querySelector('#senha').value === 'senha-ficticia';
+  document.querySelector('[role=status]').textContent = valido ? 'Acesso autorizado' : 'Credenciais inválidas';
+});
+</script></html>
